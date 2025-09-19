@@ -36,7 +36,7 @@ namespace ParkingGarage
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddDbContext<MainContext>(opt =>
-                opt.UseMySql(Configuration.GetConnectionString("Connection")));
+                opt.UseSqlServer(Configuration.GetConnectionString("Connection")));
 
             // CORS
             services.AddCors(c => c.AddDefaultPolicy( builder =>
