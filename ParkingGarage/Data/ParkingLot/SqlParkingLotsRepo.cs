@@ -20,7 +20,7 @@ namespace ParkingGarage.Data.ParkingLot
         
         public Models.ParkingLot.ParkingLot GetParkingLotByLicensePlateId(string licensePlateId)
         {
-            var sql = $"SELECT * FROM parkinglots WHERE LicensePlateId = {licensePlateId}";
+            var sql = $"SELECT * FROM parkinglots WHERE LicensePlateId = '{licensePlateId}'";
             return Context.ParkingLots.FromSqlRaw(sql).FirstOrDefault();
         }
 

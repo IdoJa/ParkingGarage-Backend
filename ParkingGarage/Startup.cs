@@ -36,7 +36,7 @@ namespace ParkingGarage
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddDbContext<MainContext>(opt =>
-                opt.UseMySql(Configuration.GetConnectionString("Connection")));
+                opt.UseSqlServer(Configuration.GetConnectionString("Connection")));
 
             // CORS
             services.AddCors(c => c.AddDefaultPolicy( builder =>
@@ -48,8 +48,16 @@ namespace ParkingGarage
 
             services.AddControllers().AddNewtonsoftJson(x => 
                 x.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore);
-            
-            
+
+            services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+                {
+                    Title = "Parking Garage API",
+                    Version = "v1"
+                });
+            });
+
             services.AddScoped<VehiclesLogic, VehiclesLogic>();
             services.AddScoped<IVehicleRepo, SqlVehiclesRepo>();
             
@@ -66,6 +74,14 @@ namespace ParkingGarage
             {
                 app.UseDeveloperExceptionPage();
             }
+
+            app.UseSwagger();
+
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Parking Garage API V1");
+                c.RoutePrefix = "swagger";
+            });
 
             app.UseHttpsRedirection();
 
