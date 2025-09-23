@@ -19,7 +19,7 @@ namespace ParkingGarage.Data.Vehicle
 
         public global::Vehicle.Vehicle GetVehicleById(string id)
         {
-            var sql = $"SELECT * FROM vehicles WHERE LicensePlateId={id}";
+            var sql = $"SELECT * FROM vehicles WHERE LicensePlateId='{id}'";
             return Context.Vehicles.FromSqlRaw(sql).FirstOrDefault();
         }
 
