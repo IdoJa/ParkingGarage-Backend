@@ -28,8 +28,7 @@ namespace ParkingGarage.Migrations
                 name: "ParkingLots",
                 columns: table => new
                 {
-                    Id = table.Column<int>(nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Id = table.Column<int>(nullable: false),
                     LicensePlateId = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
