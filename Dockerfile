@@ -15,4 +15,8 @@ WORKDIR /app
 ENV ASPNETCORE_URLS=http://*:80
 EXPOSE 80
 COPY --from=publish /app/publish .
+# Install ICU and Kerberos
+ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
+RUN apk add -y --no-cache icu-libs krb5-libs
+ENV LANG=en_US.UTF-8
 ENTRYPOINT ["dotnet", "ParkingGarage.dll"]
